@@ -71,6 +71,7 @@ while True:
 
     if snake.body[0][0] == food.x and snake.body[0][1] == food.y:
         food.spawn()
+        FPS += 1
     else:
         snake.body.pop()
 
@@ -86,6 +87,10 @@ while True:
     screen.fill(BLUE)
     snake.draw(screen)
     food.draw(screen)
+
+    speed_font = pygame.font.SysFont("Verdana", 20)
+    speed_txt = speed_font.render(f"Speed: {FPS}", True, WHITE)
+    screen.blit(speed_txt, (10, 10))
     
     pygame.display.flip()
     clock.tick(FPS)

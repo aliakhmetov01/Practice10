@@ -66,7 +66,7 @@ class Coin(pygame.sprite.Sprite):
     def __init__(self):
         super().__init__() 
         coin_img = pygame.image.load("coin.png")
-        self.image = pygame.transform.scale(coin_img, (45, 45))
+        self.image = pygame.transform.scale(coin_img, (55, 55))
         self.rect = self.image.get_rect()
         self.rect.center = (random.randint(40,SCREEN_WIDTH-40), 0)
     def move(self):
